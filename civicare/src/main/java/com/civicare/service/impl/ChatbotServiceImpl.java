@@ -1,5 +1,7 @@
 package com.civicare.service.impl;
 
+import org.springframework.beans.factory.annotation.Value;
+
 import com.civicare.dto.ChatMessageResponse;
 import com.civicare.exception.ResourceNotFoundException;
 import com.civicare.model.*;
@@ -22,6 +24,8 @@ public class ChatbotServiceImpl implements ChatbotService {
     private final ChatbotMessageRepository chatRepo;
     private final UserRepository userRepository;
 
+    @Value("${groq.api.key}")
+    private String groqApiKey;
     // =========================
     // USER → AI CHATBOT
     // =========================
@@ -133,9 +137,7 @@ public class ChatbotServiceImpl implements ChatbotService {
             // API KEY OPENROUTER
             // TANPA "Bearer"
             // ====================================
-            headers.setBearerAuth(
-                    ""
-            );
+            headers.setBearerAuth(groqApiKey);
 
             headers.add(
                     "HTTP-Referer",

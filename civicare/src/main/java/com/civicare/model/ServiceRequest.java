@@ -42,4 +42,5 @@ public class ServiceRequest {
     public void createRequest() {
         this.status = ServiceStatus.PENDING;
     }
+
 }
